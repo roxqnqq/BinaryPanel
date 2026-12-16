@@ -14,6 +14,7 @@ h1 { margin:.3em 0; font-size:clamp(1.7rem,4vw,2.7rem); } p {color:#b9d1e8; line
 .switches {display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(8px,2vw,20px); margin:28px 0;}
 .switch {display:flex; align-items:center; flex-direction:column; gap:10px; padding:21px 8px; border:1px solid #5a85aa; background:var(--panel); border-radius:17px; color:var(--cyan); cursor:pointer; font:inherit; transition:transform .1s,background .2s;}
 .switch:hover{transform:translateY(-2px); background:#294b70;} .switch:focus-visible {outline:3px solid white;outline-offset:3px}
+.power {font-size:clamp(.95rem,2vw,1.25rem);font-weight:650;color:#d9c9f8;}
 .weight {font-size:clamp(1.3rem,3vw,2rem);font-weight:750;}
 .lamp {width:clamp(52px,9vw,92px);height:clamp(52px,9vw,92px); border-radius:50%; display:grid; place-items:center; font-size:clamp(1.4rem,3vw,2rem); font-weight:800; background:var(--off);color:#0a1a2e; box-shadow:inset 0 0 8px #0005;}
 .switch[aria-pressed="true"] .lamp {background:var(--yellow);box-shadow:0 0 28px #ffcf6190;}
@@ -38,12 +39,12 @@ h1 { margin:.3em 0; font-size:clamp(1.7rem,4vw,2.7rem); } p {color:#b9d1e8; line
 </main>
 <script>
 (() => {
-  const weights=[8,4,2,1], bits=[0,0,0,0]; let target=6;
+  const weights=[8,4,2,1], powers=[3,2,1,0], bits=[0,0,0,0]; let target=6;
   const container=document.getElementById('switches');
   const buttons=weights.map((w,i)=>{
     const b=document.createElement('button');b.type='button'; b.className='switch';b.setAttribute('aria-pressed','false');
     b.setAttribute('aria-label',`Comutatorul ${w}, oprit`);
-    b.innerHTML=`<span class="weight">${w}</span><span class="lamp">0</span><span class="status">OFF</span>`;
+    b.innerHTML=`<span class="power">2<sup>${powers[i]}</sup></span><span class="weight">${w}</span><span class="lamp">0</span><span class="status">OFF</span>`;
     b.addEventListener('click',()=>{bits[i]^=1;render();});container.appendChild(b);return b;
   });
   function render(){
